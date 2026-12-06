@@ -55,6 +55,22 @@ class WaterSample(BaseModel):
     Turbidity: float = Field(ge=0)
 
 
+@app.get("/")
+def root() -> dict:
+    return {
+        "service": app.title,
+        "status": "online",
+        "message": "The AquaLens water-quality prediction API is running.",
+        "model_available": MODEL_PATH.exists(),
+        "links": {
+            "health": "/health",
+            "api_docs": "/docs",
+            "project_summary": "/api/summary",
+            "prediction": {"method": "POST", "path": "/api/predict"},
+        },
+    }
+
+
 @lru_cache(maxsize=1)
 def load_model():
     if not MODEL_PATH.exists():

@@ -6,7 +6,7 @@ type ModelMetric = { accuracy:number; precision_potable:number; recall_potable:n
 type Summary = { project:string; dataset:{rows:number;features:number;target_counts:Record<string,number>;missing_values:Record<string,number>;duplicate_rows:number;audit?:Record<string,any>}; models:Record<string,ModelMetric>; selected_model:string; feature_importance:{feature:string;importance:number}[]; disclaimer:string }
 type Sample = { ph:string; Hardness:string; Solids:string; Chloramines:string; Sulfate:string; Conductivity:string; Organic_carbon:string; Trihalomethanes:string; Turbidity:string }
 type Prediction = { prediction:number; label:string; probability:number; disclaimer:string }
-const API = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '')
+const API = (import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://127.0.0.1:8000' : 'https://aqua-water-quality-api.onrender.com')).replace(/\/$/, '')
 const fieldDefs:[keyof Sample,string,string][] = [['ph','pH','dataset scale'],['Hardness','Hardness','dataset value'],['Solids','Dissolved solids','dataset value'],['Chloramines','Chloramines','dataset value'],['Sulfate','Sulfate','dataset value'],['Conductivity','Conductivity','dataset value'],['Organic_carbon','Organic carbon','dataset value'],['Trihalomethanes','Trihalomethanes','dataset value'],['Turbidity','Turbidity','dataset value']]
 const initial:Sample={ph:'7.04',Hardness:'196.97',Solids:'20927.83',Chloramines:'7.13',Sulfate:'333.07',Conductivity:'421.88',Organic_carbon:'14.22',Trihalomethanes:'66.62',Turbidity:'3.95'}
 

@@ -39,7 +39,7 @@ The dashboard runs at `http://127.0.0.1:5173`; API docs are at `http://127.0.0.1
 
 ## Deploy
 
-Push this repository to GitHub, deploy the FastAPI service from `render.yaml` on Render, then import the repository into Vercel with `frontend` as its root directory. Set Vercel's `VITE_API_URL` to the public Render API URL. Full steps are in [`docs/render-deployment.md`](docs/render-deployment.md).
+Push this repository to GitHub, deploy the FastAPI service from `render.yaml` on Render, then import the repository into Vercel with `frontend` as its root directory. The production frontend uses `https://aqua-water-quality-api.onrender.com` by default; set Vercel's `VITE_API_URL` only if Render assigns a different hostname. Full steps are in [`docs/render-deployment.md`](docs/render-deployment.md).
 
 ## Project files
 
