@@ -1,0 +1,23 @@
+# Python
+**/.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
+frontend/.vercel/
+
+# Environment files
+.env*
+!.env.example
+
+# Local logs and exploratory holdout outputs
+*.log
+artifacts/*_experiment.json
+exports/*_experiment.csv
+exports/threshold_holdout_predictions.csv

@@ -1,0 +1,5 @@
+# Water-quality ranges and outlier decisions
+
+India's BIS IS 10500:2012 drinking-water table lists pH 6.5–8.5 (no relaxation), sulphate 200 mg/L acceptable and 400 mg/L permissible, chloride 250/1,000 mg/L, hardness 200/600 mg/L as CaCO3, dissolved solids 500/2,000 mg/L, and turbidity 1/5 NTU. See the [CGWB table](https://www.cgwb.gov.in/cgwbpnm/public/uploads/documents/17091922641670497393file.pdf#page=12) and the [BIS standard](https://www.bis.gov.in/other/DrinWatIS10500.pdf).
+
+These are drinking-water quality limits, not rules for deleting measurement records. The supplied CSV does not specify units, does not include chloride, and does not confirm that its Solids column is TDS. Values beyond an acceptable limit may be valid observations of non-potable water and useful classification signals. Therefore only physically invalid readings are removed; statistical IQR deletion is considered only when training-fold validation improves. The 6.5–8.5 pH indicator is an exploratory feature, not a safety certificate.
