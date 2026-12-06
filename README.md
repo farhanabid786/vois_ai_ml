@@ -1,58 +1,71 @@
-# AquaLens — Water Quality Prediction
+# AquaLens — VOIS November Batch
 
-VOIS AICTE project using the supplied `water_potability.csv`. The notebook is the main analysis deliverable; FastAPI and the responsive React + TypeScript dashboard provide an interactive companion.
+Water potability prediction project for the VOIS AI/ML internship, November batch. Built by **Farhan Abid** (AICTE Student ID: `STU68c7e5021f68a1757930754`).
 
-> Educational screening estimate only. Model predictions are not laboratory results or water-safety certification.
+AquaLens analyzes the supplied `water_potability.csv`, trains a compact classification pipeline, and provides a FastAPI service with a responsive React + TypeScript dashboard. The model estimates the dataset label; it is not a water-safety test or laboratory result.
 
-## Data and model
+## Results
 
-The source has 3,276 rows and nine measurements, with 1,998 non-potable and 1,278 potable labels. The model samples 1,200 rows per class without replacement, then uses a 1,000-per-class training split and 200-per-class held-out test split for evaluation. The selected deployment model is refit on all 1,200 rows per class. Measurement gaps use mean or median values selected by training-fold validation; the exported model-ready dataset has no nulls. Model performance is reported as measured; 90% accuracy is not assumed.
+- Source data: 3,276 records, nine measurements; 1,998 non-potable and 1,278 potable labels.
+- Balanced sample: 1,200 records per class. Evaluation used 1,000 per class for training and a separate 200 per class for testing.
+- Selected model: weighted soft voting; measured holdout accuracy: **64.75%**. Potable recall was **49.5%**, so accuracy alone is not sufficient for a safety decision.
+- Missing measurements are imputed within the training pipeline. The notebook includes data audits, visual analysis, outlier review, model comparison, tuning and evaluation.
 
-The training workflow audits blanks, NaN/null tokens, zeroes, invalid values, duplicates and class counts; charts distributions and IQR outliers; then compares six compact classifiers, pH feature engineering and training-only IQR filters using five-fold cross-validation. It tunes all candidates and saves the cross-validation winner. The held-out score is reported from the pre-refit evaluation model; BIS limits are documented for context, but not used to discard valid observations of non-potable water.
+## Fork and run
 
-## Run locally
+1. Open this repository on GitHub and select **Fork**. Clone your fork, replacing `<your-username>` with your GitHub account:
 
-From the repository root in PowerShell:
+   ```bash
+   git clone https://github.com/<your-username>/vois_ai_ml.git
+   cd vois_ai_ml
+   ```
 
-```powershell
-py -3.10 -m venv backend/.venv
-.\backend\.venv\Scripts\Activate.ps1
-python -m pip install -r backend/requirements.txt
-python backend/train_model.py
-python -m jupyter nbconvert --to notebook --execute --inplace notebooks/water_quality_analysis.ipynb
-```
+2. Create and activate a Python 3.10 environment:
 
-Start the API from the root in a terminal:
+   ```powershell
+   py -3.10 -m venv .venv
+   .venv\Scripts\Activate.ps1
+   ```
 
-```powershell
-uvicorn backend.app.main:app --reload
-```
+   On macOS or Linux, use `python3.10 -m venv .venv` and `source .venv/bin/activate` instead. Install dependencies and start the API:
 
-Start the dashboard in another terminal:
+   ```bash
+   python -m pip install -r backend/requirements.txt
+   uvicorn backend.app.main:app --reload
+   ```
 
-```powershell
-pnpm --dir frontend install --frozen-lockfile
-pnpm --dir frontend run dev
-```
+   The local API is at `http://127.0.0.1:8000`; interactive API documentation is at `/docs`.
 
-The dashboard runs at `http://127.0.0.1:5173`; API docs are at `http://127.0.0.1:8000/docs`.
+3. In another terminal with Node.js 20+ and pnpm available, install and start the dashboard:
 
-## Deploy
+   ```bash
+   cd frontend
+   pnpm install --frozen-lockfile
+   pnpm run dev
+   ```
 
-Push this repository to GitHub, deploy the FastAPI service from `render.yaml` on Render, then import the repository into Vercel with `frontend` as its root directory. The production frontend uses `https://aqua-water-quality-api.onrender.com` by default; set Vercel's `VITE_API_URL` only if Render assigns a different hostname. Full steps are in [`docs/render-deployment.md`](docs/render-deployment.md).
+   Open the Vite URL printed in the terminal. Local development connects to the API at `127.0.0.1:8000`. Production builds use the deployed API at `https://aqua-water-quality-api.onrender.com` by default.
+
+4. To retrain and regenerate model outputs from the repository root, run `python backend/train_model.py`. To explore the analysis notebook, open `notebooks/water_quality_analysis.ipynb` in Jupyter.
 
 ## Project files
 
-- `notebooks/water_quality_analysis.ipynb` — audit, charts, CV model selection, held-out results and exports.
-- `backend/train_model.py` — repeatable data cleaning and training entry point.
-- `artifacts/` — saved model and measured metrics.
-- `exports/balanced_training_data.csv` — 2,400 balanced rows, means applied with training-only values, no nulls.
-- `exports/` — quality audit, CV/tuning comparisons, held-out predictions and charts.
-- `docs/water-quality-ranges.md` — BIS context and limits of interpreting this dataset.
-- `docs/wqi-methodology.md` — why this CSV cannot support a defensible water-quality index.
-- `render.yaml` — Render FastAPI deployment configuration.
-- `frontend/vercel.json` — Vercel build and single-page routing configuration.
+- `notebooks/` — analysis and visualizations.
+- `backend/` — training pipeline, preprocessing and FastAPI app.
+- `frontend/` — responsive React + TypeScript dashboard.
+- `artifacts/` — saved model and evaluation metrics.
+- `exports/` — balanced sample, evaluation outputs and figures.
+- `docs/` — water-quality and WQI methodology notes.
+- `water_potability.csv` — supplied source dataset.
+- `deliverables/VOIS Nov Batch.pptx` — final presentation prepared with the supplied VOIS slide template.
 
-## Submission checklist
+## Live API
 
-Submit only the assigned project by **9 December 2026**. Keep the GitHub repository accessible, use the provided project template and recommended dataset, verify the AICTE Student ID and registered internship email, and avoid duplicate submissions. The form is [Project Submission Form](https://forms.gle/74zxJxX3qbmCC2Nf9). Complete the supplied slide template with any required personal and repository details before submitting. Keep the work original and report results honestly.
+- API status: [aqua-water-quality-api.onrender.com](https://aqua-water-quality-api.onrender.com/)
+- Interactive docs: [aqua-water-quality-api.onrender.com/docs](https://aqua-water-quality-api.onrender.com/docs)
+
+Predictions are educational estimates only. Confirm any real drinking-water concern with an accredited laboratory.
+
+## Submission
+
+Submit this assigned project by **9 December 2026** using the [project submission form](https://forms.gle/74zxJxX3qbmCC2Nf9). Use the supplied dataset and final presentation, submit once, and check the AICTE ID above and your registered internship email before submitting. Keep the submitted work original and report measured results accurately.
